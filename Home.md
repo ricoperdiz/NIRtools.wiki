@@ -31,11 +31,13 @@ library("pls")
 
 ## Lê dados
 
-Vou utilizar o conjunto de dados `nir_data` que acompanha o pacote
-`NIRtools` (Perdiz 2020) para fazer as análises neste tutorial. Vale
-ressaltar que esse conjunto de dados é **extremamente pequeno**, por
-isso desconsidere os resultados das análises. Ele servirá apenas de guia
-para abordar os procedimentos aqui abordados.
+Vou utilizar o conjunto de dados `nir_data`, um subconjunto proveniente
+de minha tese de doutorado (R. O. Perdiz 2020), e que acompanha o pacote
+`NIRtools` (Ricardo Oliveira Perdiz 2021) para servir como exemplo para
+as análises neste tutorial. Vale ressaltar que esse conjunto de dados é
+**extremamente pequeno**, por isso desconsidere os resultados das
+análises. Ele servirá apenas de guia para abordar os procedimentos aqui
+abordados.
 
 Para eu poder ler o conjunto de dados que acompanha o pacote, eu faço
 uso do comando abaixo, `system.file()` para poder descobrir onde está
@@ -112,7 +114,7 @@ table(dado1$SP1)
 
 # Separação do conjunto de dados em conjunto `treino` e `teste`
 
-Vamos utilizar aqui as funcionalidades do pacote `tidymodels` (Kuhn and
+Vamos utilizar aqui as funcionalidades do pacote `tidymodels` (Kuhn e
 Wickham 2020b). Vou estabelecer uma `seed` para que vocês cheguem ao
 mesmo resultado, caso utilizem estas “receitas” durante o aprendizado do
 tutorial.
@@ -124,14 +126,14 @@ set.seed(221015)
 Para separar os dados em conjunto treino e teste, utilizamos três
 funções:
 
--   `initial_split()` do pacote `rsample` (Kuhn, Chow, and
-    Wickham 2020), que é carregado automaticamente ao se chamar o pacote
-    `tidymodels` (Kuhn and Wickham 2020b) - esta função cria índices
-    para separar o conjunto de dados em `treino` e `teste`. Por padrão,
-    a função divide o conjunto de dados em 75% para `treino` e 25% para
-    `teste`. Caso você queira outra proporção, altere o argumento
-    `prop`. Em caso de dúvida, veja o `?` desta função executando o
-    comando `?initial_split`.
+-   `initial_split()` do pacote `rsample` (Kuhn, Chow, e Wickham 2020),
+    que é carregado automaticamente ao se chamar o pacote `tidymodels`
+    (Kuhn e Wickham 2020b) - esta função cria índices para separar o
+    conjunto de dados em `treino` e `teste`. Por padrão, a função divide
+    o conjunto de dados em 75% para `treino` e 25% para `teste`. Caso
+    você queira outra proporção, altere o argumento `prop`. Em caso de
+    dúvida, veja o `?` desta função executando o comando
+    `?initial_split`.
 
 ``` r
 dado1_split <- initial_split(dado1, strata = "SP1")
@@ -163,7 +165,7 @@ table(teste$SP1)
 # Criando receitas de dados
 
 Vou utilizar abaixo o ambiente de pré-processamento do pacote `recipes`
-(Kuhn and Wickham 2020a). Ele facilita a criação de “receitas” que
+(Kuhn e Wickham 2020a). Ele facilita a criação de “receitas” que
 permitem a criação e documentação de conjuntos de dados para serem
 utilizados posteriormente em análises do `tidymodels`, permitindo ao
 usuário um fluxo contínuo de análise de dados e a facilidade na
@@ -222,7 +224,7 @@ dado1_receita
 Vejam que os comandos acima ficaram muito repetitivos, pois a receita
 `dado1_receita` aparece múltiplas vezes. Caso utilizássemos o
 encadeamento de ações proporcionado pelo operador `%>%` do pacote
-`magrittr` (Bache and Wickham 2020), o texto ficaria mais limpo. Porém,
+`magrittr` (Bache e Wickham 2020), o texto ficaria mais limpo. Porém,
 devo admitir que isto é uma questão de preferência. Aos interessados,
 sugiro ler o texto [Base R
 vs. Tidyverse](https://labotam.github.io/base-tidyverse.html#o-operador-e-o-encadeamento-de-a%C3%A7%C3%B5es)
@@ -338,7 +340,7 @@ juice(dado1_receita)
 ## Derivadas
 
 Para derivar espectros, precisaremos do pacote `prospectr` (Stevens,
-Ramirez-Lopez, and Hans 2020). Primeiro, instale-o:
+Ramirez-Lopez, e Hans 2020). Primeiro, instale-o:
 
 ``` r
 install.packages("prospectr")
@@ -364,7 +366,7 @@ library("prospectr")
 Tomando o conjunto `dado1` como exemplo, precisamos selecionar apenas as
 variáveis NIR do conjunto de dados. Em nosso caso, as variáveis NIR
 possuem a letra `X` precedendo o nome da variável. Podemos utilizar
-tanto a função `select()` do pacote `dplyr`:
+tanto a função `select()` do pacote `dplyr` (Wickham et al. 2021):
 
 ``` r
 variaveis_nir <- dplyr::select(dado1, starts_with("X"))
@@ -796,22 +798,21 @@ confusionMatrix(data = preditos100rptcv, reference = teste_processado$SP1)
 
 <div id="ref-R-magrittr" class="csl-entry">
 
-Bache, Stefan Milton, and Hadley Wickham. 2020. *Magrittr: A
-Forward-Pipe Operator for r*.
-<https://CRAN.R-project.org/package=magrittr>.
+Bache, Stefan Milton, e Hadley Wickham. 2020. *magrittr: A Forward-Pipe
+Operator for R*. <https://CRAN.R-project.org/package=magrittr>.
 
 </div>
 
 <div id="ref-R-caret" class="csl-entry">
 
-Kuhn, Max. 2020. *Caret: Classification and Regression Training*.
+Kuhn, Max. 2020. *caret: Classification and Regression Training*.
 <https://github.com/topepo/caret/>.
 
 </div>
 
 <div id="ref-R-rsample" class="csl-entry">
 
-Kuhn, Max, Fanny Chow, and Hadley Wickham. 2020. *Rsample: General
+Kuhn, Max, Fanny Chow, e Hadley Wickham. 2020. *rsample: General
 Resampling Infrastructure*.
 <https://CRAN.R-project.org/package=rsample>.
 
@@ -819,33 +820,49 @@ Resampling Infrastructure*.
 
 <div id="ref-R-recipes" class="csl-entry">
 
-Kuhn, Max, and Hadley Wickham. 2020a. *Recipes: Preprocessing Tools to
+Kuhn, Max, e Hadley Wickham. 2020a. *recipes: Preprocessing Tools to
 Create Design Matrices*. <https://CRAN.R-project.org/package=recipes>.
 
 </div>
 
 <div id="ref-R-tidymodels" class="csl-entry">
 
-———. 2020b. *Tidymodels: Easily Install and Load the Tidymodels
+———. 2020b. *tidymodels: Easily Install and Load the Tidymodels
 Packages*. <https://CRAN.R-project.org/package=tidymodels>.
 
 </div>
 
 <div id="ref-Perdiz2020" class="csl-entry">
 
-Perdiz, R. O. 2020. “<span class="nocase">Delimitação específica e
-filogeografia do complexo *Protium aracouchini* (Aubl.) Marchand
-(Burseraceae)</span>.” PhD thesis, Manaus, Amazonas, Brasil: Programa de
-pós-graduação em Ciências Biológicas (Botânica), Instituto Nacional de
-Pesquisas da Amazônia. <https://repositorio.inpa.gov.br/handle/1/36948>.
+Perdiz, R. O. 2020. “Delimitação específica e filogeografia do complexo
+*Protium aracouchini* (Aubl.) Marchand (Burseraceae)”. Tese de
+doutorado, Manaus, Amazonas, Brasil: Programa de pós-graduação em
+Ciências Biológicas (Botânica), Instituto Nacional de Pesquisas da
+Amazônia. <https://repositorio.inpa.gov.br/handle/1/36948>.
+
+</div>
+
+<div id="ref-R-NIRtools" class="csl-entry">
+
+Perdiz, Ricardo Oliveira. 2021. *NIRtools: Tools to deal with near
+infrared (NIR) spectrocospy data*.
+<https://github.com/ricoperdiz/NIRtools>.
 
 </div>
 
 <div id="ref-R-prospectr" class="csl-entry">
 
-Stevens, Antoine, Leonardo Ramirez-Lopez, and Guillaume Hans. 2020.
-*Prospectr: Miscellaneous Functions for Processing and Sample Selection
+Stevens, Antoine, Leonardo Ramirez-Lopez, e Guillaume Hans. 2020.
+*prospectr: Miscellaneous Functions for Processing and Sample Selection
 of Spectroscopic Data*. <https://github.com/l-ramirez-lopez/prospectr>.
+
+</div>
+
+<div id="ref-R-dplyr" class="csl-entry">
+
+Wickham, Hadley, Romain François, Lionel Henry, e Kirill Müller. 2021.
+*dplyr: A Grammar of Data Manipulation*.
+<https://CRAN.R-project.org/package=dplyr>.
 
 </div>
 
