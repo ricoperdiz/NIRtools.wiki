@@ -1,7 +1,7 @@
 Breve tutorial de análises com dados NIR
 ================
 Ricardo de Oliveira Perdiz
-2021-02-17 (Atualizado por último: 2021-04-28)
+2021-02-17 (Atualizado por último: 2021-07-01)
 
 # Carregamento de pacotes, leitura e checagem de dados
 
@@ -49,7 +49,7 @@ trabalho para facilitar o entendimento dos próximos passos.
 system.file("extdata", "nir_raw.csv", package = "NIRtools")
 ```
 
-    ## [1] "/Users/ricoperdiz/Library/R/4.0/library/NIRtools/extdata/nir_raw.csv"
+    ## [1] "/Library/Frameworks/R.framework/Versions/4.1/Resources/library/NIRtools/extdata/nir_raw.csv"
 
 Seguindo então com a leitura dos dados, uso o `system.file()` para
 providenciar o local do arquivo para utilizá-lo como primeiro argumento
@@ -236,8 +236,8 @@ para aprender um pouquinho mais sobre este operador, presente no pacote
 dado1_receita <- 
   recipes::recipe(SP1 ~ ., data = treino) %>% 
   update_role(., especimenid, new_role = "id") %>% 
-  update_role(dado1_receita, coletor, number, new_role = "dados do espécime") %>% 
-  update_role(dado1_receita, face, new_role = "identificador da face do foliolo") %>% 
+  update_role(., coletor, number, new_role = "dados do espécime") %>% 
+  update_role(., face, new_role = "identificador da face do foliolo") %>% 
   prep()
 dado1_receita
 ```
@@ -252,16 +252,16 @@ teste_processado
     ## # A tibble: 12 x 1,562
     ##    especimenid face    coletor     number X10001.03 X3999.64 X4003.497 X4007.354
     ##          <int> <fct>   <fct>        <int>     <dbl>    <dbl>     <dbl>     <dbl>
-    ##  1       10194 abaxial Perdiz, R.…   2856     0.273    0.581     0.582     0.582
-    ##  2       10194 adaxial Perdiz, R.…   2856     0.258    0.576     0.577     0.577
-    ##  3       10196 adaxial Perdiz, R.…   2858     0.267    0.712     0.712     0.711
-    ##  4       10196 abaxial Perdiz, R.…   2858     0.276    0.703     0.703     0.703
-    ##  5       10196 adaxial Perdiz, R.…   2858     0.267    0.712     0.712     0.711
-    ##  6       10197 abaxial Perdiz, R.…   2859     0.276    0.668     0.668     0.668
+    ##  1       10194 abaxial Perdiz, R.…   2856     0.278    0.596     0.596     0.596
+    ##  2       10194 abaxial Perdiz, R.…   2856     0.278    0.596     0.596     0.596
+    ##  3       10197 abaxial Perdiz, R.…   2859     0.271    0.681     0.681     0.681
+    ##  4       10197 adaxial Perdiz, R.…   2859     0.274    0.662     0.662     0.661
+    ##  5       10197 adaxial Perdiz, R.…   2859     0.274    0.662     0.662     0.661
+    ##  6       10197 adaxial Perdiz, R.…   2859     0.275    0.710     0.710     0.709
     ##  7       12647 adaxial Perdiz, R.…   3236     0.329    0.714     0.715     0.715
     ##  8       12647 adaxial Perdiz, R.…   3236     0.320    0.735     0.736     0.736
-    ##  9       12648 abaxial Perdiz, R.…   3237     0.418    0.748     0.749     0.749
-    ## 10       12648 abaxial Perdiz, R.…   3237     0.402    0.745     0.746     0.745
+    ##  9       12647 abaxial Perdiz, R.…   3236     0.340    0.724     0.724     0.724
+    ## 10       12647 adaxial Perdiz, R.…   3236     0.320    0.735     0.736     0.736
     ## 11       12650 adaxial Perdiz, R.…   3239     0.342    0.744     0.744     0.744
     ## 12       12650 abaxial Perdiz, R.…   3239     0.342    0.713     0.714     0.714
     ## # … with 1,554 more variables: X4011.211 <dbl>, X4015.068 <dbl>,
@@ -298,16 +298,16 @@ juice(dado1_receita)
     ## # A tibble: 36 x 1,562
     ##    especimenid face    coletor     number X10001.03 X3999.64 X4003.497 X4007.354
     ##          <int> <fct>   <fct>        <int>     <dbl>    <dbl>     <dbl>     <dbl>
-    ##  1       10194 abaxial Perdiz, R.…   2856     0.278    0.596     0.596     0.596
-    ##  2       10194 adaxial Perdiz, R.…   2856     0.254    0.567     0.567     0.567
+    ##  1       10194 adaxial Perdiz, R.…   2856     0.254    0.567     0.567     0.567
+    ##  2       10194 abaxial Perdiz, R.…   2856     0.273    0.581     0.582     0.582
     ##  3       10194 adaxial Perdiz, R.…   2856     0.258    0.576     0.577     0.577
-    ##  4       10194 abaxial Perdiz, R.…   2856     0.278    0.596     0.596     0.596
-    ##  5       10194 adaxial Perdiz, R.…   2856     0.254    0.567     0.567     0.567
-    ##  6       10194 abaxial Perdiz, R.…   2856     0.273    0.581     0.582     0.582
+    ##  4       10194 adaxial Perdiz, R.…   2856     0.254    0.567     0.567     0.567
+    ##  5       10194 abaxial Perdiz, R.…   2856     0.273    0.581     0.582     0.582
+    ##  6       10194 adaxial Perdiz, R.…   2856     0.258    0.576     0.577     0.577
     ##  7       10196 abaxial Perdiz, R.…   2858     0.274    0.681     0.681     0.681
     ##  8       10196 adaxial Perdiz, R.…   2858     0.278    0.673     0.672     0.672
     ##  9       10196 abaxial Perdiz, R.…   2858     0.276    0.703     0.703     0.703
-    ## 10       10196 abaxial Perdiz, R.…   2858     0.274    0.681     0.681     0.681
+    ## 10       10196 adaxial Perdiz, R.…   2858     0.267    0.712     0.712     0.711
     ## # … with 26 more rows, and 1,554 more variables: X4011.211 <dbl>,
     ## #   X4015.068 <dbl>, X4018.925 <dbl>, X4022.781 <dbl>, X4026.638 <dbl>,
     ## #   X4030.495 <dbl>, X4034.352 <dbl>, X4038.209 <dbl>, X4042.066 <dbl>,
@@ -415,7 +415,7 @@ combinações. Temos então:
 # Combinacoes
 ### tamanho da janela sob o argumento `w`.
 ## valores para tamanho da janela
-w_vals <- seq(3, 11, by = 2) # valores de w devem ser ímpares
+w_vals <- seq(3, 101, by = 2) # valores de w devem ser ímpares
 ###  ordem do polinômio sob o argumento `p`
 p_vals <- 2:3
 ### ordem de diferenciação sob o argumento `m`
@@ -438,25 +438,205 @@ combinations <- combinations %>%
 combinations
 ```
 
-    ##     w p m
-    ## 1   3 2 1
-    ## 2   5 2 1
-    ## 3   7 2 1
-    ## 4   9 2 1
-    ## 5  11 2 1
-    ## 6   3 2 2
-    ## 7   5 2 2
-    ## 8   7 2 2
-    ## 9   9 2 2
-    ## 10 11 2 2
-    ## 11  5 3 1
-    ## 12  7 3 1
-    ## 13  9 3 1
-    ## 14 11 3 1
-    ## 15  5 3 2
-    ## 16  7 3 2
-    ## 17  9 3 2
-    ## 18 11 3 2
+    ##       w p m
+    ## 1     3 2 1
+    ## 2     5 2 1
+    ## 3     7 2 1
+    ## 4     9 2 1
+    ## 5    11 2 1
+    ## 6    13 2 1
+    ## 7    15 2 1
+    ## 8    17 2 1
+    ## 9    19 2 1
+    ## 10   21 2 1
+    ## 11   23 2 1
+    ## 12   25 2 1
+    ## 13   27 2 1
+    ## 14   29 2 1
+    ## 15   31 2 1
+    ## 16   33 2 1
+    ## 17   35 2 1
+    ## 18   37 2 1
+    ## 19   39 2 1
+    ## 20   41 2 1
+    ## 21   43 2 1
+    ## 22   45 2 1
+    ## 23   47 2 1
+    ## 24   49 2 1
+    ## 25   51 2 1
+    ## 26   53 2 1
+    ## 27   55 2 1
+    ## 28   57 2 1
+    ## 29   59 2 1
+    ## 30   61 2 1
+    ## 31   63 2 1
+    ## 32   65 2 1
+    ## 33   67 2 1
+    ## 34   69 2 1
+    ## 35   71 2 1
+    ## 36   73 2 1
+    ## 37   75 2 1
+    ## 38   77 2 1
+    ## 39   79 2 1
+    ## 40   81 2 1
+    ## 41   83 2 1
+    ## 42   85 2 1
+    ## 43   87 2 1
+    ## 44   89 2 1
+    ## 45   91 2 1
+    ## 46   93 2 1
+    ## 47   95 2 1
+    ## 48   97 2 1
+    ## 49   99 2 1
+    ## 50  101 2 1
+    ## 51    3 2 2
+    ## 52    5 2 2
+    ## 53    7 2 2
+    ## 54    9 2 2
+    ## 55   11 2 2
+    ## 56   13 2 2
+    ## 57   15 2 2
+    ## 58   17 2 2
+    ## 59   19 2 2
+    ## 60   21 2 2
+    ## 61   23 2 2
+    ## 62   25 2 2
+    ## 63   27 2 2
+    ## 64   29 2 2
+    ## 65   31 2 2
+    ## 66   33 2 2
+    ## 67   35 2 2
+    ## 68   37 2 2
+    ## 69   39 2 2
+    ## 70   41 2 2
+    ## 71   43 2 2
+    ## 72   45 2 2
+    ## 73   47 2 2
+    ## 74   49 2 2
+    ## 75   51 2 2
+    ## 76   53 2 2
+    ## 77   55 2 2
+    ## 78   57 2 2
+    ## 79   59 2 2
+    ## 80   61 2 2
+    ## 81   63 2 2
+    ## 82   65 2 2
+    ## 83   67 2 2
+    ## 84   69 2 2
+    ## 85   71 2 2
+    ## 86   73 2 2
+    ## 87   75 2 2
+    ## 88   77 2 2
+    ## 89   79 2 2
+    ## 90   81 2 2
+    ## 91   83 2 2
+    ## 92   85 2 2
+    ## 93   87 2 2
+    ## 94   89 2 2
+    ## 95   91 2 2
+    ## 96   93 2 2
+    ## 97   95 2 2
+    ## 98   97 2 2
+    ## 99   99 2 2
+    ## 100 101 2 2
+    ## 101   5 3 1
+    ## 102   7 3 1
+    ## 103   9 3 1
+    ## 104  11 3 1
+    ## 105  13 3 1
+    ## 106  15 3 1
+    ## 107  17 3 1
+    ## 108  19 3 1
+    ## 109  21 3 1
+    ## 110  23 3 1
+    ## 111  25 3 1
+    ## 112  27 3 1
+    ## 113  29 3 1
+    ## 114  31 3 1
+    ## 115  33 3 1
+    ## 116  35 3 1
+    ## 117  37 3 1
+    ## 118  39 3 1
+    ## 119  41 3 1
+    ## 120  43 3 1
+    ## 121  45 3 1
+    ## 122  47 3 1
+    ## 123  49 3 1
+    ## 124  51 3 1
+    ## 125  53 3 1
+    ## 126  55 3 1
+    ## 127  57 3 1
+    ## 128  59 3 1
+    ## 129  61 3 1
+    ## 130  63 3 1
+    ## 131  65 3 1
+    ## 132  67 3 1
+    ## 133  69 3 1
+    ## 134  71 3 1
+    ## 135  73 3 1
+    ## 136  75 3 1
+    ## 137  77 3 1
+    ## 138  79 3 1
+    ## 139  81 3 1
+    ## 140  83 3 1
+    ## 141  85 3 1
+    ## 142  87 3 1
+    ## 143  89 3 1
+    ## 144  91 3 1
+    ## 145  93 3 1
+    ## 146  95 3 1
+    ## 147  97 3 1
+    ## 148  99 3 1
+    ## 149 101 3 1
+    ## 150   5 3 2
+    ## 151   7 3 2
+    ## 152   9 3 2
+    ## 153  11 3 2
+    ## 154  13 3 2
+    ## 155  15 3 2
+    ## 156  17 3 2
+    ## 157  19 3 2
+    ## 158  21 3 2
+    ## 159  23 3 2
+    ## 160  25 3 2
+    ## 161  27 3 2
+    ## 162  29 3 2
+    ## 163  31 3 2
+    ## 164  33 3 2
+    ## 165  35 3 2
+    ## 166  37 3 2
+    ## 167  39 3 2
+    ## 168  41 3 2
+    ## 169  43 3 2
+    ## 170  45 3 2
+    ## 171  47 3 2
+    ## 172  49 3 2
+    ## 173  51 3 2
+    ## 174  53 3 2
+    ## 175  55 3 2
+    ## 176  57 3 2
+    ## 177  59 3 2
+    ## 178  61 3 2
+    ## 179  63 3 2
+    ## 180  65 3 2
+    ## 181  67 3 2
+    ## 182  69 3 2
+    ## 183  71 3 2
+    ## 184  73 3 2
+    ## 185  75 3 2
+    ## 186  77 3 2
+    ## 187  79 3 2
+    ## 188  81 3 2
+    ## 189  83 3 2
+    ## 190  85 3 2
+    ## 191  87 3 2
+    ## 192  89 3 2
+    ## 193  91 3 2
+    ## 194  93 3 2
+    ## 195  95 3 2
+    ## 196  97 3 2
+    ## 197  99 3 2
+    ## 198 101 3 2
 
 Depois executamos o `for loop` e estocamos os resultados em uma lista,
 por exemplo:
@@ -483,6 +663,71 @@ for (i in seq_along(combinations$p)) {
 ```
 
 ``` r
+# dado1 e o conjunto com teus dados e que voce usou para poder derivar
+variaveis_nir <- dplyr::select(dado1, starts_with("X")) %>% as.matrix(.)
+combinations$acuracia <- NA
+
+for (i in 1:100) {
+  # i = 1
+  sg_combs <- combinations[i,]
+  
+  spec_sg <- savitzkyGolay(
+    X = variaveis_nir,
+    m = sg_combs$m,
+    p = sg_combs$p,
+    w = sg_combs$w
+  )
+  
+  # Converte spec_sg para data.frame
+  spec_sg <- as.data.frame(spec_sg)
+  
+  spec_sg$SP1 <- dado1$SP1 # coluna com categoria !!!!
+
+# Divide dataset em 70% treino e 30% de teste
+  # set.seed(15121890) # se voces quiserem reproduzir os resultados para cada uma das combinacoes, se voces quiserem repetir cada uma das particoes 70/30, usem o SEED; caso contrario
+  training_samples <- spec_sg$SP1 %>%
+    createDataPartition(p = 0.7, list = FALSE)
+  train_data <- spec_sg[training_samples,]
+  test_data <- spec_sg[-training_samples,]
+  
+  preproc_param <-
+    train_data %>%
+    preProcess(method = c("center", "scale"))
+  # Transform the data using the estimated parameters
+  train_transformed <- preproc_param %>% predict(train_data)
+  test_transformed <- preproc_param %>% predict(test_data)
+  
+  # Treina o modelo
+  model <-
+    lda(SP1 ~ ., data = train_transformed)
+  # Faz predições
+  predictions <- model %>% predict(test_transformed)
+
+## Acurácia do modelo
+  acuracia <-
+    mean(predictions$class == test_transformed$SP1)
+  
+
+  combinations$acuracia[i] <- acuracia
+  # Remove objetos desnecessarios
+  rm(
+    sg_combs,
+    model,
+    predictions,
+    acuracia,
+    test_transformed,
+    train_transformed,
+    preproc_param,
+    training_samples,
+    spec_sg,
+    test_data,
+    train_data
+  )
+}
+combinations
+```
+
+``` r
 combinations[1, ]
 ```
 
@@ -492,13 +737,6 @@ tabela `combinations`:
 ``` r
 combinations$resultado[[1]][1:5, 1:5]
 ```
-
-    ##    X3999.64 X4003.497   X4007.354   X4011.211   X4015.068
-    ## 1 0.1593909 5.820e-05 -0.00015370 -0.00030330 -0.00070510
-    ## 2 0.1566016 5.215e-05 -0.00001640 -0.00014955 -0.00059610
-    ## 3 0.1543736 1.365e-04 -0.00010265 -0.00030430 -0.00064965
-    ## 4 0.1592421 9.990e-05 -0.00005970 -0.00024620 -0.00055785
-    ## 5 0.1593909 5.820e-05 -0.00015370 -0.00030330 -0.00070510
 
 ## Análise discriminante linear (LDA)
 
@@ -656,7 +894,7 @@ print(plsfitcv)
 plot(plsfitcv)
 ```
 
-![](home_files/figure-gfm/unnamed-chunk-39-1.png)<!-- -->
+![](home_files/figure-gfm/unnamed-chunk-40-1.png)<!-- -->
 
 ###### Predição de amostras do conjunto teste
 
@@ -752,7 +990,7 @@ print(plsfitcv100rptcv)
 plot(plsfitcv100rptcv)
 ```
 
-![](home_files/figure-gfm/unnamed-chunk-45-1.png)<!-- -->
+![](home_files/figure-gfm/unnamed-chunk-46-1.png)<!-- -->
 
 ###### Predição de amostras do conjunto teste
 
